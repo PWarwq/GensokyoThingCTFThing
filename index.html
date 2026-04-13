@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gensokyo.sys</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="main-container">
+        <!-- Left: Simulated CLI -->
+        <div class="terminal-panel">
+            <div class="terminal-header">root@gensokyo:~#</div>
+            <div class="terminal-output" id="terminalOutput">
+                <p>Welcome to Gensokyo OS v1.0.0</p>
+                <p>Type 'help' for available commands.</p>
+                <p>Type './Gensokyo.sys' to initiate the ritual.</p>
+            </div>
+            <div class="terminal-input-line">
+                <span class="prompt">root@gensokyo:~#</span>
+                <input type="text" id="terminalInput" autocomplete="off" spellcheck="false" autofocus>
+            </div>
+        </div>
+
+        <!-- Right: Game Canvas -->
+        <div class="game-panel">
+            <div id="bsod" class="hidden">
+                <h1>A fatal exception 0E has occurred.</h1>
+                <p>* System halted.</p>
+                <p>* H4kurei_Daemon has overwritten your core memory.</p>
+                <p>Press any key to reboot...</p>
+            </div>
+            <div id="gameUI" class="hidden">
+               <div id="scoreDisplay">Score: 0</div>
+               <div id="livesDisplay">Lives: 3</div>
+               <div id="boss-hp-container"><div id="boss-hp-bar"></div></div>
+            </div>
+            <canvas id="gameCanvas" width="600" height="800"></canvas>
+            <div id="bootScreen">
+                <p>GENSOKYO.SYS TERMINAL CONNECTION REQUIRED...</p>
+                <p class="blink">Waiting for execution...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="terminal.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
